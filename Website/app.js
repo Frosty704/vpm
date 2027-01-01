@@ -207,8 +207,11 @@ const setTheme = () => {
       packageInfoModal.hidden = false;
 
       setTimeout(() => {
-        const height = packageInfoModal.querySelector('.col').clientHeight;
-        modalControl.style.setProperty('--dialog-height', `${height + 14}px`);
+        // Measured on the next frame: right after un-hiding, the content has no height yet.
+        requestAnimationFrame(() => {
+          const height = packageInfoModal.querySelector('.col').clientHeight;
+          modalControl.style.setProperty('--dialog-height', `${height + 14}px`);
+        });
       }, 1);
     });
   });
